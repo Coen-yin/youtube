@@ -1,0 +1,689 @@
+/* Responsive Design */
+
+/* Large Desktop (1920px+) */
+@media (min-width: 1920px) {
+    .game-title {
+        font-size: 3.5rem;
+    }
+    
+    .menu-content {
+        max-width: 700px;
+    }
+    
+    .level-grid, .achievements-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+/* Desktop (1200px - 1919px) */
+@media (min-width: 1200px) and (max-width: 1919px) {
+    .game-title {
+        font-size: 3rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Tablet Landscape (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .game-title {
+        font-size: 2.5rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .menu-panel {
+        max-width: 600px;
+    }
+}
+
+/* Tablet Portrait (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .game-title {
+        font-size: 2.2rem;
+    }
+    
+    .menu-buttons {
+        gap: 12px;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 0.95rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .shop-content .tab-content.active {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #touch-controls {
+        display: none;
+    }
+}
+
+/* Mobile Landscape (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .game-title {
+        font-size: 1.8rem;
+    }
+    
+    .game-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .menu-buttons {
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .shop-content .tab-content.active {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hud-top {
+        padding: 10px;
+    }
+    
+    .menu-panel {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+    
+    .dpad {
+        width: 120px;
+        height: 120px;
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .dpad-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .action-buttons {
+        bottom: 15px;
+        right: 15px;
+        gap: 10px;
+    }
+    
+    .action-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Mobile Portrait (320px - 575px) */
+@media (max-width: 575px) {
+    .game-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .game-subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .loading-content {
+        padding: 15px;
+    }
+    
+    .menu-content {
+        width: 95%;
+        padding: 15px;
+    }
+    
+    .menu-buttons {
+        gap: 10px;
+        margin: 20px 0;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+    
+    .btn-sm {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .menu-stats {
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .stat-item {
+        font-size: 0.95rem;
+    }
+    
+    .stat-icon {
+        font-size: 1.1rem;
+    }
+    
+    .screen-header {
+        padding: 15px 10px;
+    }
+    
+    .screen-header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .level-card {
+        padding: 15px;
+    }
+    
+    .level-number {
+        font-size: 1.5rem;
+    }
+    
+    .level-name {
+        font-size: 1rem;
+    }
+    
+    .shop-tabs {
+        padding: 10px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+    
+    .shop-content {
+        padding: 15px;
+    }
+    
+    .shop-content .tab-content.active {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .shop-item {
+        padding: 15px;
+    }
+    
+    .item-icon {
+        font-size: 2.5rem;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .achievement-card {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .achievement-icon {
+        font-size: 2rem;
+    }
+    
+    .settings-content {
+        padding: 20px 15px;
+    }
+    
+    .setting-item {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+    
+    .setting-item label {
+        font-size: 1rem;
+    }
+    
+    .hud-top {
+        padding: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .hud-left {
+        max-width: 100%;
+        width: 100%;
+        order: 1;
+    }
+    
+    .hud-right {
+        width: 100%;
+        order: 2;
+        margin-top: 10px;
+    }
+    
+    .health-bar, .xp-bar {
+        height: 25px;
+        margin-bottom: 8px;
+    }
+    
+    .health-text, .xp-text {
+        font-size: 0.75rem;
+    }
+    
+    .hud-stat {
+        padding: 5px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .boss-health-bar {
+        width: 90%;
+        top: 70px;
+        padding: 8px;
+    }
+    
+    .boss-name {
+        font-size: 1rem;
+        margin-bottom: 6px;
+    }
+    
+    .boss-health {
+        height: 15px;
+    }
+    
+    .ability-bar {
+        bottom: 110px;
+        gap: 8px;
+    }
+    
+    .ability-slot {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .dpad {
+        width: 110px;
+        height: 110px;
+        bottom: 10px;
+        left: 10px;
+    }
+    
+    .dpad-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+    
+    .dpad-center {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .action-buttons {
+        bottom: 10px;
+        right: 10px;
+        gap: 8px;
+    }
+    
+    .action-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 0.65rem;
+        border-width: 2px;
+    }
+    
+    .menu-panel {
+        padding: 25px 15px;
+        max-width: 95%;
+    }
+    
+    .menu-panel h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .game-over-stats, .victory-stats {
+        padding: 15px;
+    }
+    
+    .game-over-stats p, .victory-stats p {
+        font-size: 1rem;
+        margin: 8px 0;
+    }
+    
+    .stars-display {
+        font-size: 2.5rem;
+        margin: 15px 0;
+    }
+    
+    .story-content {
+        padding: 0 10px;
+    }
+    
+    .story-text {
+        font-size: 1rem;
+        margin-bottom: 15px;
+    }
+    
+    #notifications {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .notification {
+        padding: 12px 15px;
+        min-width: auto;
+    }
+    
+    .notification-icon {
+        font-size: 1.2rem;
+    }
+    
+    .notification-text {
+        font-size: 0.9rem;
+    }
+    
+    .achievement-popup {
+        right: 10px;
+        min-width: auto;
+        width: calc(100% - 20px);
+    }
+    
+    .combo-display {
+        font-size: 3rem;
+    }
+    
+    .damage-number {
+        font-size: 1.5rem;
+    }
+    
+    .level-up-text {
+        font-size: 2.5rem;
+    }
+    
+    .wave-indicator {
+        font-size: 1.5rem;
+        top: 100px;
+    }
+}
+
+/* Extra Small Mobile (320px - 374px) */
+@media (max-width: 374px) {
+    .game-title {
+        font-size: 1.3rem;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .menu-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .dpad {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .dpad-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .action-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 0.6rem;
+    }
+    
+    .hud-stat {
+        padding: 4px 10px;
+        font-size: 0.85rem;
+    }
+    
+    .ability-slot {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .menu-panel h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Landscape Orientation Specific */
+@media (orientation: landscape) and (max-height: 500px) {
+    .game-title {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .menu-buttons {
+        gap: 8px;
+        margin: 15px 0;
+    }
+    
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+    
+    .menu-stats {
+        margin-top: 15px;
+    }
+    
+    .level-grid, .achievements-grid, .shop-content {
+        max-height: calc(100vh - 80px);
+    }
+    
+    .hud-top {
+        padding: 8px;
+    }
+    
+    .health-bar, .xp-bar {
+        height: 22px;
+        margin-bottom: 6px;
+    }
+    
+    .boss-health-bar {
+        top: 60px;
+    }
+    
+    .dpad {
+        width: 100px;
+        height: 100px;
+        bottom: 10px;
+        left: 10px;
+    }
+    
+    .action-buttons {
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .action-btn {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .ability-bar {
+        bottom: 90px;
+    }
+    
+    .menu-panel {
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 20px;
+    }
+    
+    .story-dialog {
+        padding: 20px 15px;
+    }
+}
+
+/* Portrait Orientation - Touch Controls Optimization */
+@media (orientation: portrait) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* High DPI / Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    #game-canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark Mode Support (system preference) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-dark: #000000;
+        --bg-medium: #0a0a0a;
+        --bg-light: #1a1a1a;
+    }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch target sizes */
+    .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .btn-icon {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .dpad-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* Remove hover effects */
+    .btn:hover,
+    .card:hover,
+    .level-card:hover,
+    .shop-item:hover,
+    .achievement-card:hover {
+        transform: none;
+    }
+    
+    /* Enhance active states */
+    .btn:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Keyboard Navigation Support */
+@media (hover: hover) and (pointer: fine) {
+    /* Hide touch controls on desktop */
+    #touch-controls {
+        display: none;
+    }
+    
+    /* Enhance keyboard focus indicators */
+    button:focus-visible,
+    .btn:focus-visible {
+        outline: 3px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+}
+
+/* Print Styles (if needed) */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .screen,
+    #touch-controls,
+    #hud,
+    .overlay-menu {
+        display: none !important;
+    }
+}
+
+/* Safe Area Insets for Notched Devices */
+@supports (padding: max(0px)) {
+    .screen-header {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+        padding-top: max(20px, env(safe-area-inset-top));
+    }
+    
+    .hud-top {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+        padding-top: max(15px, env(safe-area-inset-top));
+    }
+    
+    #touch-controls {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Grid Auto-fit for Dynamic Layouts */
+@media (min-width: 576px) {
+    .grid-auto {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .grid-auto {
+        grid-template-columns: 1fr;
+    }
+}

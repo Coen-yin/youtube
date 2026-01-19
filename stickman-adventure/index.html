@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Epic stickman adventure game - Fight enemies, defeat bosses, unlock abilities!">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Stickman Adventure - Epic Mobile Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="stickman-logo">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                    <circle cx="50" cy="20" r="8" fill="#fff"/>
+                    <line x1="50" y1="28" x2="50" y2="55" stroke="#fff" stroke-width="3"/>
+                    <line x1="50" y1="35" x2="35" y2="50" stroke="#fff" stroke-width="3"/>
+                    <line x1="50" y1="35" x2="65" y2="50" stroke="#fff" stroke-width="3"/>
+                    <line x1="50" y1="55" x2="35" y2="75" stroke="#fff" stroke-width="3"/>
+                    <line x1="50" y1="55" x2="65" y2="75" stroke="#fff" stroke-width="3"/>
+                </svg>
+            </div>
+            <h1 class="game-title">STICKMAN ADVENTURE</h1>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <p class="loading-text" id="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-content">
+            <h1 class="game-title pulse">STICKMAN ADVENTURE</h1>
+            <p class="game-subtitle">Retrieve the Stolen Artifacts</p>
+            <div class="menu-buttons">
+                <button class="btn btn-primary" id="btn-start">START GAME</button>
+                <button class="btn btn-secondary" id="btn-continue">CONTINUE</button>
+                <button class="btn btn-secondary" id="btn-level-select">LEVEL SELECT</button>
+                <button class="btn btn-secondary" id="btn-shop">SHOP & UPGRADES</button>
+                <button class="btn btn-secondary" id="btn-achievements">ACHIEVEMENTS</button>
+                <button class="btn btn-secondary" id="btn-settings">SETTINGS</button>
+            </div>
+            <div class="menu-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-value" id="menu-level">Level 1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="menu-stars">0 Stars</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🪙</span>
+                    <span class="stat-value" id="menu-coins">0 Coins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Select -->
+    <div id="level-select" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" id="btn-back-levels">← BACK</button>
+            <h2>SELECT LEVEL</h2>
+        </div>
+        <div class="level-grid" id="level-grid">
+            <!-- Levels populated by JS -->
+        </div>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="shop-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" id="btn-back-shop">← BACK</button>
+            <h2>SHOP & UPGRADES</h2>
+            <div class="currency-display">
+                <span class="stat-icon">🪙</span>
+                <span id="shop-coins">0</span>
+            </div>
+        </div>
+        <div class="shop-tabs">
+            <button class="tab-btn active" data-tab="skins">SKINS</button>
+            <button class="tab-btn" data-tab="upgrades">UPGRADES</button>
+            <button class="tab-btn" data-tab="abilities">ABILITIES</button>
+        </div>
+        <div class="shop-content">
+            <div class="tab-content active" id="skins-tab"></div>
+            <div class="tab-content" id="upgrades-tab"></div>
+            <div class="tab-content" id="abilities-tab"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="achievements-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" id="btn-back-achievements">← BACK</button>
+            <h2>ACHIEVEMENTS</h2>
+            <div class="achievement-progress">
+                <span id="achievements-unlocked">0</span>/<span id="achievements-total">0</span>
+            </div>
+        </div>
+        <div class="achievements-grid" id="achievements-grid">
+            <!-- Achievements populated by JS -->
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="screen-header">
+            <button class="btn-back" id="btn-back-settings">← BACK</button>
+            <h2>SETTINGS</h2>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label>Sound Effects</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="setting-sfx" checked>
+                    <span class="toggle-slider"></span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>Music</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="setting-music" checked>
+                    <span class="toggle-slider"></span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>Particles</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="setting-particles" checked>
+                    <span class="toggle-slider"></span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>Screen Shake</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="setting-shake" checked>
+                    <span class="toggle-slider"></span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label>Show FPS</label>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="setting-fps">
+                    <span class="toggle-slider"></span>
+                </div>
+            </div>
+            <button class="btn btn-danger" id="btn-reset-progress">RESET PROGRESS</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="screen">
+        <!-- Story Dialog -->
+        <div id="story-dialog" class="story-dialog">
+            <div class="story-content">
+                <p class="story-text" id="story-text"></p>
+                <button class="btn btn-primary btn-sm" id="btn-story-continue">CONTINUE</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-top">
+                <div class="hud-left">
+                    <div class="health-bar">
+                        <div class="health-fill" id="health-fill"></div>
+                        <span class="health-text" id="health-text">100/100</span>
+                    </div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xp-fill"></div>
+                        <span class="xp-text" id="xp-text">Level 1</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-stat">
+                        <span class="stat-icon">🪙</span>
+                        <span id="hud-coins">0</span>
+                    </div>
+                    <div class="hud-stat">
+                        <span class="stat-icon">⭐</span>
+                        <span id="hud-stars">0/3</span>
+                    </div>
+                    <button class="btn-icon" id="btn-pause">⏸</button>
+                </div>
+            </div>
+            <div class="ability-bar" id="ability-bar">
+                <!-- Abilities populated by JS -->
+            </div>
+            <div class="boss-health-bar" id="boss-health-bar">
+                <div class="boss-name" id="boss-name">Boss Name</div>
+                <div class="boss-health">
+                    <div class="boss-health-fill" id="boss-health-fill"></div>
+                </div>
+            </div>
+            <div class="fps-counter" id="fps-counter">60 FPS</div>
+        </div>
+
+        <!-- Touch Controls -->
+        <div id="touch-controls">
+            <div class="dpad" id="dpad">
+                <button class="dpad-btn dpad-up" data-key="up">▲</button>
+                <button class="dpad-btn dpad-left" data-key="left">◀</button>
+                <button class="dpad-btn dpad-down" data-key="down">▼</button>
+                <button class="dpad-btn dpad-right" data-key="right">▶</button>
+                <div class="dpad-center"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-jump" id="btn-jump">
+                    <span>JUMP</span>
+                </button>
+                <button class="action-btn btn-attack" id="btn-attack">
+                    <span>ATTACK</span>
+                </button>
+                <button class="action-btn btn-special" id="btn-special">
+                    <span>SPECIAL</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay-menu">
+            <div class="menu-panel">
+                <h2>PAUSED</h2>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-resume">RESUME</button>
+                    <button class="btn btn-secondary" id="btn-restart">RESTART LEVEL</button>
+                    <button class="btn btn-secondary" id="btn-pause-settings">SETTINGS</button>
+                    <button class="btn btn-secondary" id="btn-main-menu">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over" class="overlay-menu">
+            <div class="menu-panel">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="game-over-stats">
+                    <p>Coins Collected: <span id="go-coins">0</span></p>
+                    <p>Enemies Defeated: <span id="go-enemies">0</span></p>
+                    <p>Time: <span id="go-time">0:00</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-retry">RETRY</button>
+                    <button class="btn btn-secondary" id="btn-go-menu">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="overlay-menu">
+            <div class="menu-panel">
+                <h2 class="victory-title">VICTORY!</h2>
+                <div class="stars-display" id="stars-display">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                <div class="victory-stats">
+                    <p>Coins: <span id="v-coins">0</span> 🪙</p>
+                    <p>Time Bonus: <span id="v-time-bonus">0</span> 🪙</p>
+                    <p>Health Bonus: <span id="v-health-bonus">0</span> 🪙</p>
+                    <p class="total-reward">Total: <span id="v-total">0</span> 🪙</p>
+                </div>
+                <div class="unlocks" id="victory-unlocks"></div>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-next-level">NEXT LEVEL</button>
+                    <button class="btn btn-secondary" id="btn-v-menu">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notifications"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>

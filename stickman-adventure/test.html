@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test - Stickman Adventure</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        h1 { color: #00d4ff; }
+        .test-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: #2a2a3e;
+            border-left: 4px solid #00ff88;
+            border-radius: 4px;
+        }
+        .test-item.fail {
+            border-left-color: #ff4444;
+        }
+        .success { color: #00ff88; }
+        .fail { color: #ff4444; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Stickman Adventure - File Check</h1>
+    <div id="tests"></div>
+    
+    <h2>📊 Statistics</h2>
+    <div id="stats"></div>
+    
+    <h2>🚀 Quick Start</h2>
+    <p>Open <strong>index.html</strong> in your browser to play the game!</p>
+    <p>All files are self-contained - no server required.</p>
+    
+    <script>
+        const files = [
+            'index.html',
+            'css/styles.css',
+            'css/animations.css',
+            'css/ui.css',
+            'css/responsive.css',
+            'js/game.js',
+            'js/player.js',
+            'js/enemies.js',
+            'js/boss.js',
+            'js/levels.js',
+            'js/controls.js',
+            'js/collision.js',
+            'js/particles.js',
+            'js/audio.js',
+            'js/storage.js',
+            'js/ui.js',
+            'js/utils.js',
+            'docs/README.md'
+        ];
+        
+        const testsDiv = document.getElementById('tests');
+        const statsDiv = document.getElementById('stats');
+        let passCount = 0;
+        
+        async function checkFile(file) {
+            try {
+                const response = await fetch(file);
+                if (response.ok) {
+                    passCount++;
+                    return `<div class="test-item">✓ <strong>${file}</strong> <span class="success">EXISTS</span></div>`;
+                } else {
+                    return `<div class="test-item fail">✗ <strong>${file}</strong> <span class="fail">MISSING</span></div>`;
+                }
+            } catch (error) {
+                return `<div class="test-item fail">✗ <strong>${file}</strong> <span class="fail">ERROR</span></div>`;
+            }
+        }
+        
+        async function runTests() {
+            testsDiv.innerHTML = '<p>Checking files...</p>';
+            const results = await Promise.all(files.map(checkFile));
+            testsDiv.innerHTML = results.join('');
+            
+            statsDiv.innerHTML = `
+                <div class="test-item">
+                    <strong>Total Files:</strong> ${files.length}<br>
+                    <strong>Files Found:</strong> <span class="success">${passCount}</span><br>
+                    <strong>Files Missing:</strong> <span class="${passCount === files.length ? 'success' : 'fail'}">${files.length - passCount}</span><br>
+                    <strong>Status:</strong> <span class="${passCount === files.length ? 'success' : 'fail'}">${passCount === files.length ? '✓ ALL FILES PRESENT' : '✗ SOME FILES MISSING'}</span>
+                </div>
+            `;
+        }
+        
+        runTests();
+    </script>
+</body>
+</html>
